@@ -40,7 +40,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
             <span className="text-transparent [-webkit-text-stroke:2px_white]">HOSTEL</span>
           </h1>
           <p className="mt-8 max-w-lg text-lg text-white/70">
-            Where late-night talks, loud celebrations and lifelong friendships happen. Browse our photos, videos and events.
+            Where late-night talks, loud celebrations and lifelong friendships happen.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <button onClick={() => go("photos")} className="bg-white px-8 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:bg-black hover:text-white hover:outline hover:outline-1 hover:outline-white">
