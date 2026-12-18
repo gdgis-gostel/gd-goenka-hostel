@@ -174,10 +174,14 @@ function Videos() {
 
 function Events() {
   const [f, setF] = useState<"all" | "upcoming" | "past">("all");
-  const list = events.filter((e) => f === "all" || e.status === f);
+  const today = new Date().toISOString().slice(0, 10);
+  const list = [...events]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((e) => ({ ...e, status: e.date >= today ? "upcoming" : "past" }))
+    .filter((e) => f === "all" || e.status === f);
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
-      <Heading kicker="Calendar" title="Events" sub="Everything happening at GDGOENKA HOSTEL — from sports meets to cultural nights." />
+      <Heading kicker="Calendar" title="Events" sub="Everything happening at GDGOENKA HOSTEL — from festivals to farewells." />
       <div className="mb-8 flex gap-2">
         {(["all", "upcoming", "past"] as const).map((k) => (
           <button key={k} onClick={() => setF(k)} className={`border px-5 py-2 text-xs font-bold uppercase tracking-widest transition ${f === k ? "border-white bg-white text-black" : "border-white/30 hover:border-white"}`}>
@@ -185,15 +189,6 @@ function Events() {
           </button>
         ))}
       </div>
-      <div className="divide-y divide-white/20 border-y border-white/20">
-        {list.map((e) => {
-          const [d, m] = e.date.split(" ");
-          return (
-            <div key={e.title} className="group flex flex-col gap-4 p-6 transition hover:bg-white hover:text-black sm:flex-row sm:items-center">
-              <div className="w-24 shrink-0">
-                <p className="font-display text-5xl leading-none">{d}</p>
-                <p className="text-sm tracking-widest opacity-60">{m} {e.year}</p>
-              </div>
               <div className="flex-1">
                 <h3 className="text-xl font-bold uppercase">{e.title}</h3>
                 <p className="mt-1 text-sm opacity-60">{e.desc}</p>
