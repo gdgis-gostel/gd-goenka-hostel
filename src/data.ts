@@ -17,10 +17,10 @@ const PX = (id: number) =>
 /* ------------------------- HOME PAGE IMAGES ------------------------- */
 export const homeImages = {
   // Big background picture at the top of the Home page
-  heroBackground: PX(5137980),
+    heroBackground: PX(5137980),
   // Card pictures on the Home page
-  photosCard: /images/homepage-hostel-pic.png
-  videosCard: "https://images.pexels.com/videos/7945671/pexels-photo-7945671.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200",
+  photosCard: "/images/homepage-hostel-pic.png",
+  videosCard: "https://images.pexels.com/videos/7945671/pexels-photo-7945671.jpeg?auto=compress&cs=tinysrgb&fit=crop&...",
   eventsCard: PX(4907190),
 };
 
