@@ -21,7 +21,7 @@ function Heading({ kicker, title, sub }: { kicker: string; title: string; sub: s
 
 function Home({ go }: { go: (t: Tab) => void }) {
   const cards: { key: Tab; n: string; t: string; d: string; img: string }[] = [
-    { key: "photos", n: "01", t: "Photos", d: `${photos.length} memories from hostel life`, img: photos[2].src },
+    { key: "photos", n: "01", t: "Photos", d: `${photos.length} memories from hostel life`, img: homeImages.photosCard },
     { key: "videos", n: "02", t: "Videos", d: `${videos.length} clips worth replaying`, img: videos[1].poster },
     { key: "events", n: "03", t: "Events", d: `${events.length} nights, games & festivals`, img: photos[4].src },
   ];
