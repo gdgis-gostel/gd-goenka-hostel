@@ -179,22 +179,51 @@ function Events() {
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((e) => ({ ...e, status: e.date >= today ? "upcoming" : "past" }))
     .filter((e) => f === "all" || e.status === f);
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
-      <Heading kicker="Calendar" title="Events" sub="Everything happening at GDGOENKA HOSTEL — from festivals to farewells." />
+      <Heading
+        kicker="Calendar"
+        title="Events"
+        sub="Everything happening at GDGOENKA HOSTEL — from festivals to farewells."
+      />
       <div className="mb-8 flex gap-2">
         {(["all", "upcoming", "past"] as const).map((k) => (
-          <button key={k} onClick={() => setF(k)} className={`border px-5 py-2 text-xs font-bold uppercase tracking-widest transition ${f === k ? "border-white bg-white text-black" : "border-white/30 hover:border-white"}`}>
+          <button
+            key={k}
+            onClick={() => setF(k)}
+            className={`border px-5 py-2 text-xs font-bold uppercase tracking-widest transition ${
+              f === k
+                ? "border-white bg-white text-black"
+                : "border-white/30 hover:border-white"
+            }`}
+          >
             {k}
           </button>
         ))}
       </div>
+
+      <div className="space-y-4">
+        {list.map((e) => {
+          return (
+            <div
+              key={e.id ?? `${e.title}-${e.date}`}
+              className="flex flex-col gap-4 border border-white/20 p-5 sm:flex-row sm:items-center"
+            >
               <div className="flex-1">
                 <h3 className="text-xl font-bold uppercase">{e.title}</h3>
                 <p className="mt-1 text-sm opacity-60">{e.desc}</p>
-                <p className="mt-2 text-xs uppercase tracking-widest opacity-50">📍 {e.place}</p>
+                <p className="mt-2 text-xs uppercase tracking-widest opacity-50">
+                  📍 {e.place}
+                </p>
               </div>
-              <span className={`self-start border px-3 py-1 text-xs uppercase tracking-widest sm:self-center ${e.status === "upcoming" ? "border-current" : "border-current opacity-40"}`}>
+              <span
+                className={`self-start border px-3 py-1 text-xs uppercase tracking-widest sm:self-center ${
+                  e.status === "upcoming"
+                    ? "border-current"
+                    : "border-current opacity-40"
+                }`}
+              >
                 {e.status === "upcoming" ? "● Upcoming" : "Past"}
               </span>
             </div>
@@ -204,6 +233,7 @@ function Events() {
     </div>
   );
 }
+
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("home");
