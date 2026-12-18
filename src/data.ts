@@ -53,13 +53,16 @@ export const videos: Video[] = [
 ];
 
 /* --------------------------- EVENTS PAGE ---------------------------- */
-// status: "upcoming" or "past"
-export const events = [
-  { date: "12 JAN", year: 2026, title: "Republic Day Flag Hoisting", place: "Hostel Courtyard", status: "past",     desc: "Flag hoisting, patriotic songs and sweets for every resident." },
-  { date: "14 FEB", year: 2026, title: "Hostel Cultural Night",      place: "Common Hall",      status: "past",     desc: "Music, dance, stand-up and open mic performed by residents." },
-  { date: "08 MAR", year: 2026, title: "Inter-Floor Sports Meet",    place: "Main Ground",      status: "upcoming", desc: "Cricket, football, kabaddi and tug of war between all floors." },
-  { date: "22 MAR", year: 2026, title: "Movie Marathon Night",       place: "Rooftop",          status: "upcoming", desc: "Projector, popcorn and three back-to-back blockbusters." },
-  { date: "05 APR", year: 2026, title: "Hostel Day & Annual Dinner", place: "Mess Hall",        status: "upcoming", desc: "Awards, performances and a grand dinner for the whole hostel." },
-  { date: "19 APR", year: 2026, title: "Code & Chill Hackathon",     place: "Study Lounge",     status: "upcoming", desc: "A 12-hour overnight hackathon with snacks and prizes." },
-] as const;
+// date: "YYYY-MM-DD"  (the website sorts events by date automatically,
+// and marks them Upcoming / Past by itself based on today's date)
+// place is optional — delete it if you don't need it.
+export type HostelEvent = { date: string; title: string; desc: string; place?: string };
 
+export const events: HostelEvent[] = [
+  { date: "2026-12-25", title: "Christmas",      desc: "Christmas celebration with the whole hostel family." },
+  { date: "2026-12-31", title: "Farewell",       desc: "A farewell evening to remember — memories, music and goodbyes." },
+  { date: "2027-01-01", title: "New Year",       desc: "Welcoming the new year together." },
+  { date: "2027-01-14", title: "Uttarayan",      desc: "Kite flying, til-gud and festival fun on the terrace." },
+  { date: "2027-01-26", title: "Republic Day",   desc: "Flag hoisting, patriotic songs and celebration." },
+  // { date: "2027-02-14", title: "My New Event", desc: "Short description", place: "Common Hall" },
+];
