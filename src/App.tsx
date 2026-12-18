@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { events, photos, videos } from "./data";
+import { events, photos, videos, homeimages } from "./data";
 
 type Tab = "home" | "photos" | "videos" | "events";
 const tabs: { key: Tab; label: string }[] = [
