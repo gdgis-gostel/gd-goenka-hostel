@@ -212,8 +212,19 @@ const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0"
               className="flex flex-col gap-4 border border-white/20 p-5 sm:flex-row sm:items-center"
             >
               <div className="flex-1">
-                <h3 className="text-xl font-bold uppercase">{e.title}</h3>
-                <p className="mt-1 text-sm opacity-60">{e.desc}</p>
+                
+<h3 className="text-xl font-bold uppercase">{e.title}</h3>
+
+<p className="mt-2 text-sm font-semibold uppercase tracking-widest text-white">
+  📅 {new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  })}
+</p>
+
+<p className="mt-1 text-sm opacity-60">{e.desc}</p>
+
                 <p className="mt-2 text-xs uppercase tracking-widest opacity-50">
                   📍 {e.place}
                 </p>
