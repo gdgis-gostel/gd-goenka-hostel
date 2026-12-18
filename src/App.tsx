@@ -28,7 +28,11 @@ function Home({ go }: { go: (t: Tab) => void }) {
   return (
     <div className="fade-up">
       <section className="relative overflow-hidden border-b border-white/20">
-        <img src={photos[0].src} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 grayscale" />
+       <img
+  src={homeImages.photosCard}
+  alt="GD Goenka Hostel"
+  className="absolute inset-0 h-full w-full object-cover opacity-30"
+/>
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
         <div className="relative mx-auto max-w-7xl px-6 py-28 sm:py-40">
           <p className="mb-6 inline-block border border-white/40 px-3 py-1 text-xs uppercase tracking-[0.4em]">
