@@ -85,10 +85,10 @@ function Home({ go }: { go: (t: Tab) => void }) {
 }
 
 function Photos() {
-  const tags = ["All", ...Array.from(new Set(photos.map((p) => p.tag)))];
-  const [tag, setTag] = useState("All");
+const tags = Array.from(new Set(photos.map((p) => p.tag)));
+const [tag, setTag] = useState(tags[0] ?? "");
   const [open, setOpen] = useState<number | null>(null);
-  const list = photos.filter((p) => tag === "All" || p.tag === tag);
+const list = photos.filter((p) => p.tag === tag);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
