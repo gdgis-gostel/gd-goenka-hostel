@@ -27,7 +27,7 @@ export const homeImages = {
 export type Photo = { id: string; title: string; tag: string; src: string; custom?: boolean };
 
 export const photos: Photo[] = [
-  { id: "photo-1", title: "Hostel",              tag: "Home away from Home", src: "/images/homepage-hostel-pic.png" },
+  { id: "photo-1", title: "Hostel",              tag: "Home away from Home", src: "/images/homepage-hostel-picc.png" },
   { id: "photo-2", title: "Hostel Life",         tag: "Life",     src: "/images/Demo-image.png" },
   { id: "photo-3", title: "Farewell Memories",   tag: "Farewell", src: "/images/Demo-image.png" },
   { id: "photo-4", title: "Team Spirit",         tag: "Sports",   src: "/images/Demo-image.png" },
