@@ -42,10 +42,10 @@ export const photos: Photo[] = [
 export type Video = { id: string; title: string; duration: string; src: string; poster?: string; custom?: boolean };
 
 export const videos: Video[] = [
-  { id: "video-1", title: "Farewell Day",     duration: "0:17", src: "https://videos.pexels.com/video-files/7945191/7945191-hd_1920_1080_25fps.mp4", poster: "https://images.pexels.com/videos/7945191/pexels-photo-7945191.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" },
-  { id: "video-2", title: "Dance Night",      duration: "0:19", src: "https://videos.pexels.com/video-files/7945671/7945671-hd_1920_1080_25fps.mp4", poster: "https://images.pexels.com/videos/7945671/pexels-photo-7945671.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" },
-  { id: "video-3", title: "The Graduates",    duration: "0:29", src: "https://videos.pexels.com/video-files/7945680/7945680-hd_1920_1080_25fps.mp4", poster: "https://images.pexels.com/videos/7945680/academic-cap-academic-degree-accomplishment-adult-7945680.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" },
-  { id: "video-4", title: "Celebration Reel", duration: "0:55", src: "https://videos.pexels.com/video-files/7945675/7945675-hd_1920_1080_25fps.mp4", poster: "https://images.pexels.com/videos/7945675/academic-cap-ceremony-director-gown-7945675.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200" },
+  { id: "video-1", title: "Farewell Day",     duration: "0:17", src: "/images/Demo-image.png", poster: "/images/Demo-image.png" },
+  { id: "video-2", title: "Dance Night",      duration: "0:19", src: "/images/Demo-image.png", poster: "/images/Demo-image.png" },
+  { id: "video-3", title: "The Graduates",    duration: "0:29", src: "/images/Demo-image.png", poster: "/images/Demo-image.png" },
+  { id: "video-4", title: "Celebration Reel", duration: "0:55", src: "/images/Demo-image.png", poster: "/images/Demo-image.png" },
   // { id: "video-5", title: "My New Video", duration: "1:00", src: "/videos/my-video.mp4", poster: "/images/my-video-thumb.jpg" },
 ];
 
