@@ -172,7 +172,39 @@ function Videos() {
       <Heading kicker="Watch" title="Videos" sub="Highlights and reels from celebrations around the hostel." />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <video key={v.id} src={v.src} poster={v.poster} controls autoPlay muted className="aspect-video w-full border border-white/20 bg-black grayscale" />
+        <video
+  key={v.id}
+  src={v.src}
+  poster={v.poster}
+  controls
+  autoPlay
+  muted
+  className="aspect-video w-full border border-white/20 bg-black"
+/>
+
+<div className="mt-4 flex flex-wrap gap-3">
+  <a
+    href={v.src}
+    download={`${v.title}.mp4`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="border border-white px-5 py-3 text-xs font-bold uppercase tracking-widest transition hover:bg-white hover:text-black"
+  >
+    ↓ Download Video
+  </a>
+
+  {v.poster && (
+    <a
+      href={v.poster}
+      download={`${v.title}-thumbnail.jpg`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border border-white/40 px-5 py-3 text-xs font-bold uppercase tracking-widest transition hover:bg-white hover:text-black"
+    >
+      ↓ Download Thumbnail
+    </a>
+  )}
+</div>
           <div className="mt-4 flex items-center justify-between border-b border-white/20 pb-4">
             <h3 className="font-display text-3xl uppercase">{v.title}</h3>
             <span className="border border-white/40 px-3 py-1 text-xs tracking-widest">{v.duration}</span>
