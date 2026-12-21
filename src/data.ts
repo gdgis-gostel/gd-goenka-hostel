@@ -16,7 +16,7 @@ const PX = (id: number) =>
 
 /* ------------------------- HOME PAGE IMAGES ------------------------- */
 export const homeImages = {
-  heroBackground: "/images/homepage-hostel-pic.png",
+  heroBackground: "/images/school-campus.png",
   photosCard: "/images/homepage-hostel-pic.png",
   videosCard: "/images/Demo-image.png",
   eventsCard: "/images/Demo-image.png",
