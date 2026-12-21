@@ -29,15 +29,14 @@ export const homeImages = {
 export type Photo = { id: string; title: string; tag: string; src: string; custom?: boolean };
 
 export const photos: Photo[] = [
-  { id: "photo-1", title: "The Dorm Room",    tag: "Rooms",   src: PX(5137980) },
-  { id: "photo-2", title: "Late Night Talks", tag: "Life",    src: PX(4907197) },
-  { id: "photo-3", title: "Squad Goals",      tag: "Friends", src: PX(5158945) },
-  { id: "photo-4", title: "Bunk Bed Stories", tag: "Rooms",   src: PX(4907225) },
-  { id: "photo-5", title: "Move-in Day",      tag: "Life",    src: PX(4907190) },
-  { id: "photo-6", title: "Chill Hours",      tag: "Friends", src: PX(4907208) },
-  { id: "photo-7", title: "Good Vibes Only",  tag: "Friends", src: PX(4907214) },
-  { id: "photo-8", title: "Top Bunk Club",    tag: "Rooms",   src: PX(4907232) },
-  // { id: "photo-9", title: "My New Photo", tag: "Life", src: "/images/my-photo.jpg" },
+  { id: "photo-1", title: "Game On",          tag: "Sports",   src: PX(5137980) },
+  { id: "photo-2", title: "Late Night Talks", tag: "Life",     src: PX(4907197) },
+  { id: "photo-3", title: "Farewell Memories",tag: "Farewell", src: PX(5158945) },
+  { id: "photo-4", title: "Team Spirit",      tag: "Sports",   src: PX(4907225) },
+  { id: "photo-5", title: "Move-in Day",      tag: "Life",     src: PX(4907190) },
+  { id: "photo-6", title: "Last Day Together",tag: "Farewell", src: PX(4907208) },
+  { id: "photo-7", title: "Farewell Moments", tag: "Farewell", src: PX(4907214) },
+  { id: "photo-8", title: "Sports Day",       tag: "Sports",   src: PX(4907232) },
 ];
 
 /* --------------------------- VIDEOS PAGE ---------------------------- */
