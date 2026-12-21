@@ -140,10 +140,23 @@ function Photos() {
   alt={list[open].title}
   className="max-h-[80vh] w-auto"
 />
-            <figcaption className="mt-3 flex justify-between text-sm uppercase tracking-widest">
-              <span>{list[open].title}</span>
-              <span className="text-white/50">{open + 1} / {list.length}</span>
-            </figcaption>
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-4 text-sm uppercase tracking-widest">
+  <div>
+    <p>{list[open].title}</p>
+    <p className="mt-1 text-white/50">
+      {open + 1} / {list.length}
+    </p>
+  </div>
+
+  <a
+    href={list[open].src}
+    download
+    onClick={(e) => e.stopPropagation()}
+    className="border border-white px-5 py-3 text-xs font-bold transition hover:bg-white hover:text-black"
+  >
+    ↓ Download Photo
+  </a>
+</figcaption>
           </figure>
         </div>
       )}
