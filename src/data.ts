@@ -16,12 +16,10 @@ const PX = (id: number) =>
 
 /* ------------------------- HOME PAGE IMAGES ------------------------- */
 export const homeImages = {
-  // Big background picture at the top of the Home page
-    heroBackground: PX(5137980),
-  // Card pictures on the Home page
-  photosCard: "/images/homepage-hostel-pic.png",
-  videosCard: "https://images.pexels.com/videos/7945671/pexels-photo-7945671.jpeg?auto=compress&cs=tinysrgb&fit=crop&...",
-  eventsCard: PX(4907190),
+  heroBackground: "/images/homepage-hostel-pic.png",
+  photosCard: "/images/Demo-image.png",
+  videosCard: "/images/Demo-image.png",
+  eventsCard: "/images/Demo-image.png",
 };
 
 /* --------------------------- PHOTOS PAGE ---------------------------- */
@@ -29,14 +27,14 @@ export const homeImages = {
 export type Photo = { id: string; title: string; tag: string; src: string; custom?: boolean };
 
 export const photos: Photo[] = [
-  { id: "photo-1", title: "Game On",          tag: "Sports",   src: PX(5137980) },
-  { id: "photo-2", title: "Late Night Talks", tag: "Life",     src: PX(4907197) },
-  { id: "photo-3", title: "Farewell Memories",tag: "Farewell", src: PX(5158945) },
-  { id: "photo-4", title: "Team Spirit",      tag: "Sports",   src: PX(4907225) },
-  { id: "photo-5", title: "Move-in Day",      tag: "Life",     src: PX(4907190) },
-  { id: "photo-6", title: "Last Day Together",tag: "Farewell", src: PX(4907208) },
-  { id: "photo-7", title: "Farewell Moments", tag: "Farewell", src: PX(4907214) },
-  { id: "photo-8", title: "Sports Day",       tag: "Sports",   src: PX(4907232) },
+  { id: "photo-1", title: "Sports Day",          tag: "Sports",   src: "/images/Demo-image.png" },
+  { id: "photo-2", title: "Hostel Life",         tag: "Life",     src: "/images/Demo-image.png" },
+  { id: "photo-3", title: "Farewell Memories",   tag: "Farewell", src: "/images/Demo-image.png" },
+  { id: "photo-4", title: "Team Spirit",         tag: "Sports",   src: "/images/Demo-image.png" },
+  { id: "photo-5", title: "Hostel Moments",      tag: "Life",     src: "/images/Demo-image.png" },
+  { id: "photo-6", title: "Last Day Together",   tag: "Farewell", src: "/images/Demo-image.pngg" },
+  { id: "photo-7", title: "Farewell Celebration",tag: "Farewell", src: "/images/Demo-image.png" },
+  { id: "photo-8", title: "Sports Memories",     tag: "Sports",   src: "/images/Demo-image.png" },
 ];
 
 /* --------------------------- VIDEOS PAGE ---------------------------- */
