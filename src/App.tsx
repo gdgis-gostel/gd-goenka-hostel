@@ -232,11 +232,20 @@ function Videos() {
 
 function Events() {
   const [f, setF] = useState<"all" | "upcoming" | "past">("all");
-const now = new Date();
-const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+const parts = new Intl.DateTimeFormat("en", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).formatToParts(new Date());
+
+const get = (type: string) =>
+  parts.find((p) => p.type === type)?.value ?? "";
+
+const today = `${get("year")}-${get("month")}-${get("day")}`;
   const list = [...events]
     .sort((a, b) => a.date.localeCompare(b.date))
-    .map((e) => ({ ...e, status: e.date >= today ? "upcoming" : "past" }))
+  .map((e) => ({ ...e, status: e.date >= today ? "upcoming" : "past" }))
     .filter((e) => f === "all" || e.status === f);
 
   return (
