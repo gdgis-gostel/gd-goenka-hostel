@@ -32,7 +32,7 @@ export const photos: Photo[] = [
   { id: "photo-3", title: "Farewell Memories",   tag: "Farewell", src: "/images/Demo-image.png" },
   { id: "photo-4", title: "Team Spirit",         tag: "Sports",   src: "/images/Demo-image.png" },
   { id: "photo-5", title: "Hostel Moments",      tag: "Life",     src: "/images/Demo-image.png" },
-  { id: "photo-6", title: "Last Day Together",   tag: "Farewell", src: "/images/Demo-image.pngg" },
+  { id: "photo-6", title: "Hostel",              tag: "Farewell", src: "/images/homepage-hostel-pic.png" },
   { id: "photo-7", title: "Farewell Celebration",tag: "Farewell", src: "/images/Demo-image.png" },
   { id: "photo-8", title: "Sports Memories",     tag: "Sports",   src: "/images/Demo-image.png" },
 ];
