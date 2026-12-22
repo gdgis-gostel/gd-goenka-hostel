@@ -31,7 +31,7 @@ function Home({ go }: { go: (t: Tab) => void }) {
       <section className="relative overflow-hidden border-b border-white/20">
      <img
   src={homeImages.heroBackground}
-  alt="GD Goenka International School
+  alt="GD Goenka International School"
   className="absolute inset-0 h-full w-full object-cover opacity-30"
 />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
