@@ -353,9 +353,19 @@ export default function App() {
         {tab === "events" && <Events />}
       </main>
 
-      <footer className="border-t border-white/20 py-10 text-center text-xs uppercase tracking-[0.3em] text-white/40">
-        © {new Date().getFullYear()} GDGOENKA HOSTEL · All rights reserved
-      </footer>
+      <footer className="border-t border-white/20 py-10 text-center">
+  <p className="mb-3 text-xs uppercase tracking-[0.25em] text-white/50">
+    Website created by
+  </p>
+
+  <p className="font-display text-xl uppercase tracking-widest text-white">
+    Manav Jethloja <span className="text-white/40">&</span> Shalom Madira
+  </p>
+
+  <p className="mt-4 text-xs uppercase tracking-[0.3em] text-white/40">
+    © {new Date().getFullYear()} GDGOENKA HOSTEL · All rights reserved
+  </p>
+</footer>
     </div>
   );
 }
