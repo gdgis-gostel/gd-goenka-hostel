@@ -29,9 +29,9 @@ function Home({ go }: { go: (t: Tab) => void }) {
   return (
     <div className="fade-up">
       <section className="relative overflow-hidden border-b border-white/20">
-       <img
-  src={homeImages.photosCard}
-  alt="GD Goenka Hostel"
+     <img
+  src={homeImages.heroBackground}
+  alt="GD Goenka International School
   className="absolute inset-0 h-full w-full object-cover opacity-30"
 />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
