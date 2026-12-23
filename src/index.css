@@ -7,3 +7,6 @@ body { background:#000; color:#fff; font-family: ui-sans-serif, system-ui, -appl
 .marquee { animation: marquee 25s linear infinite; }
 @keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to { opacity:1; transform:none;} }
 .fade-up { animation: fadeUp .5s ease both; }
+@keyframes twinkle { 50% { opacity: .3; } }
+.twinkle { animation: twinkle 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
