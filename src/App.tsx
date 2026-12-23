@@ -359,7 +359,7 @@ export default function App() {
   </p>
 
   <p className="font-display text-xl uppercase tracking-widest text-white">
-    Manav Jethloja <span className="text-white/40">&</span> Shalom Madira
+     <span className="text-white/40">&</span> MADE BY GOENKAN HOSTEL STUDENTS
   </p>
 
   <p className="mt-4 text-xs uppercase tracking-[0.3em] text-white/40">
