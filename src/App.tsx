@@ -285,4 +285,72 @@ const today = `${get("year")}-${get("month")}-${get("day")}`;
     </div>
     );
 }
+function App() {
+  const [tab, setTab] = useState<Tab>("home");
+
+
+  const go = (t: Tab) => {
+    setTab(t);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <Snowfall />
+
+
+      <header className="border-b border-white/20">
+        <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
+          <button
+            onClick={() => go("home")}
+            className="font-display text-2xl uppercase tracking-widest"
+          >
+            GDGOENKA HOSTEL
+          </button>
+
+
+          <div className="flex flex-wrap gap-5">
+            {tabs.map((item) => (
+              <button
+                key={item.key}
+                onClick={() => go(item.key)}
+                className={`text-xs font-bold uppercase tracking-widest transition ${
+                  tab === item.key
+                    ? "text-white"
+                    : "text-white/50 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      </header>
+
+
+      <main key={tab}>
+        {tab === "home" && <Home go={go} />}
+        {tab === "photos" && <Photos />}
+        {tab === "videos" && <Videos />}
+        {tab === "events" && <Events />}
+      </main>
+
+
+      <footer className="border-t border-white/20 py-10 text-center">
+        <p className="text-xs uppercase tracking-widest text-white/50">
+          Website created by
+        </p>
+        <p className="mt-2 font-display text-xl uppercase tracking-widest">
+          Manav Jethaloja & Shalom Madira
+        </p>
+        <p className="mt-4 text-xs text-white/40">
+          © {new Date().getFullYear()} GDGOENKA HOSTEL · All rights reserved
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+
 export default App;
