@@ -242,22 +242,28 @@ function Videos() {
   );
 }
 
+
 function Events() {
   const [f, setF] = useState<"all" | "upcoming" | "past">("all");
-const parts = new Intl.DateTimeFormat("en", {
-  timeZone: "Asia/Kolkata",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-}).formatToParts(new Date());
 
-const get = (type: string) =>
-  parts.find((p) => p.type === type)?.value ?? "";
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
 
-const today = `${get("year")}-${get("month")}-${get("day")}`;
+  const get = (type: string) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+
+  const today = `${get("year")}-${get("month")}-${get("day")}`;
+
   const list = [...events]
     .sort((a, b) => a.date.localeCompare(b.date))
-  .map((e) => ({ ...e, status: e.date >= today ? "upcoming" : "past" }))
+    .map((e) => ({
+      ...e,
+      status: e.date >= today ? "upcoming" : "past",
+    }))
     .filter((e) => f === "all" || e.status === f);
 
   return (
@@ -267,12 +273,13 @@ const today = `${get("year")}-${get("month")}-${get("day")}`;
         title="Events"
         sub="Everything happening at GDGOENKA HOSTEL — from festivals to farewells."
       />
-      <div className="mb-8 flex gap-2">
+
+      <div className="mb-8 flex flex-wrap gap-2">
         {(["all", "upcoming", "past"] as const).map((k) => (
           <button
             key={k}
             onClick={() => setF(k)}
-            className={`border px-5 py-2 text-xs font-bold uppercase tracking-widest transition ${
+            className={`border px-5 py-2 text-xs font-bold uppercase tracking-widest ${
               f === k
                 ? "border-white bg-white text-black"
                 : "border-white/30 hover:border-white"
@@ -282,9 +289,51 @@ const today = `${get("year")}-${get("month")}-${get("day")}`;
           </button>
         ))}
       </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        {list.map((e) => (
+          <div
+            key={`${e.title}-${e.date}`}
+            className="border border-white/20 p-7 transition hover:border-white"
+          >
+            <p className="text-xs uppercase tracking-widest text-white/50">
+              {new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+              })}
+            </p>
+
+            <h3 className="mt-4 font-display text-3xl uppercase">
+              {e.title}
+            </h3>
+
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
+              {e.desc}
+            </p>
+
+            {e.place && (
+              <p className="mt-3 text-xs text-white/50">
+                Location: {e.place}
+              </p>
+            )}
+
+            <span className="mt-5 inline-block border border-white/30 px-3 py-1 text-xs uppercase tracking-widest">
+              {e.status}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {list.length === 0 && (
+        <p className="py-12 text-center text-white/50">
+          No events found.
+        </p>
+      )}
     </div>
-    );
+  );
 }
+
 function App() {
   const [tab, setTab] = useState<Tab>("home");
 
