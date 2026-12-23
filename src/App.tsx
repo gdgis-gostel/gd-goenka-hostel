@@ -342,7 +342,7 @@ function App() {
           Website created by
         </p>
         <p className="mt-2 font-display text-xl uppercase tracking-widest">
-          Manav Jethaloja & Shalom Madira
+         Goenkan hostel students
         </p>
         <p className="mt-4 text-xs text-white/40">
           © {new Date().getFullYear()} GDGOENKA HOSTEL · All rights reserved
