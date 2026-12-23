@@ -282,3 +282,7 @@ const today = `${get("year")}-${get("month")}-${get("day")}`;
           </button>
         ))}
       </div>
+    </div>
+    );
+}
+export default App;
