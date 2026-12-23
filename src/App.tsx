@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { events, photos, videos, homeImages } from "./data";
+import { Snowfall, Tree, SantaHat, Lights } from "./Christmas";
 
 
 type Tab = "home" | "photos" | "videos" | "events";
@@ -39,11 +40,22 @@ function Home({ go }: { go: (t: Tab) => void }) {
           <p className="mb-6 inline-block border border-white/40 px-3 py-1 text-xs uppercase tracking-[0.4em]">
             Est. Home away from home
           </p>
+          <Lights />
           <h1 className="font-display text-6xl uppercase leading-[0.9] sm:text-8xl lg:text-9xl">
-            GDGOENKA
+            <span className="relative inline-block">
+              <SantaHat className="absolute -left-[0.2em] -top-[0.28em] w-[0.6em] -rotate-[18deg]" />
+              G
+            </span>
+            DGOENKA
             <br />
-            <span className="text-transparent [-webkit-text-stroke:2px_white]">HOSTEL</span>
+            <span className="inline-flex items-end gap-[0.12em]">
+              <span className="text-transparent [-webkit-text-stroke:2px_white]">HOSTEL</span>
+              <Tree className="h-[0.95em] w-auto" />
+              <Tree className="h-[0.65em] w-auto" />
+              <span aria-hidden="true" className="text-[0.4em] leading-none">🎁</span>
+            </span>
           </h1>
+          <p className="mt-6 text-lg font-bold text-[#ffd54a]">🎄 Merry Christmas! 🔔</p>
           <p className="mt-8 max-w-lg text-lg text-white/70">
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
@@ -270,102 +282,3 @@ const today = `${get("year")}-${get("month")}-${get("day")}`;
           </button>
         ))}
       </div>
-
-      <div className="space-y-4">
-        {list.map((e) => {
-          return (
-            <div
-              key={e.id ?? `${e.title}-${e.date}`}
-              className="flex flex-col gap-4 border border-white/20 p-5 sm:flex-row sm:items-center"
-            >
-              <div className="flex-1">
-                
-<h3 className="text-xl font-bold uppercase">{e.title}</h3>
-
-<p className="mt-2 text-sm font-semibold uppercase tracking-widest text-white">
-  📅 {new Date(e.date + "T00:00:00").toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  })}
-</p>
-
-<p className="mt-1 text-sm opacity-60">{e.desc}</p>
-
-                <p className="mt-2 text-xs uppercase tracking-widest opacity-50">
-                  📍 {e.place}
-                </p>
-              </div>
-              <span
-                className={`self-start border px-3 py-1 text-xs uppercase tracking-widest sm:self-center ${
-                  e.status === "upcoming"
-                    ? "border-current"
-                    : "border-current opacity-40"
-                }`}
-              >
-                {e.status === "upcoming" ? "● Upcoming" : "Past"}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-
-export default function App() {
-  const [tab, setTab] = useState<Tab>("home");
-  const [menu, setMenu] = useState(false);
-  const go = (t: Tab) => { setTab(t); setMenu(false); window.scrollTo({ top: 0 }); };
-
-  return (
-    <div className="min-h-screen bg-black text-white">
-      <header className="sticky top-0 z-40 border-b border-white/20 bg-black/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <button onClick={() => go("home")} className="font-display text-2xl uppercase tracking-tight">
-            <span className="mr-2 inline-block bg-white px-2 text-black">GD</span>GOENKA HOSTEL
-          </button>
-          <nav className="hidden gap-1 md:flex">
-            {tabs.map((t) => (
-              <button key={t.key} onClick={() => go(t.key)} className={`px-5 py-2 text-xs font-bold uppercase tracking-[0.25em] transition ${tab === t.key ? "bg-white text-black" : "text-white/70 hover:text-white"}`}>
-                {t.label}
-              </button>
-            ))}
-          </nav>
-          <button className="text-2xl md:hidden" onClick={() => setMenu(!menu)} aria-label="Menu">{menu ? "✕" : "☰"}</button>
-        </div>
-        {menu && (
-          <nav className="border-t border-white/20 md:hidden">
-            {tabs.map((t) => (
-              <button key={t.key} onClick={() => go(t.key)} className={`block w-full px-6 py-4 text-left text-sm font-bold uppercase tracking-widest ${tab === t.key ? "bg-white text-black" : ""}`}>
-                {t.label}
-              </button>
-            ))}
-          </nav>
-        )}
-      </header>
-
-      <main key={tab}>
-        {tab === "home" && <Home go={go} />}
-        {tab === "photos" && <Photos />}
-        {tab === "videos" && <Videos />}
-        {tab === "events" && <Events />}
-      </main>
-
-      <footer className="border-t border-white/20 py-10 text-center">
-  <p className="mb-3 text-xs uppercase tracking-[0.25em] text-white/50">
-    Website created by
-  </p>
-
-  <p className="font-display text-xl uppercase tracking-widest text-white">
-     <span className="text-white/40">&</span> MADE BY GOENKAN HOSTEL STUDENTS
-  </p>
-
-  <p className="mt-4 text-xs uppercase tracking-[0.3em] text-white/40">
-    © {new Date().getFullYear()} GDGOENKA HOSTEL · All rights reserved
-  </p>
-</footer>
-    </div>
-  );
-}
