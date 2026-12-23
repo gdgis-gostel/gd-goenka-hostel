@@ -1,12 +1,59 @@
+
 @import "tailwindcss";
 
-html { scroll-behavior: smooth; }
-body { background:#000; color:#fff; font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
-.font-display { font-family: "Impact", "Arial Black", "Helvetica Neue", sans-serif; letter-spacing: -0.02em; }
-@keyframes marquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
-.marquee { animation: marquee 25s linear infinite; }
-@keyframes fadeUp { from { opacity:0; transform: translateY(16px);} to { opacity:1; transform:none;} }
-.fade-up { animation: fadeUp .5s ease both; }
-@keyframes twinkle { 50% { opacity: .3; } }
-.twinkle { animation: twinkle 1.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-display {
+  font-family: "Impact", "Arial Black", "Helvetica Neue", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* All photos black and white */
+img {
+  filter: grayscale(100%) !important;
+}
+
+/* All videos black and white */
+video {
+  filter: grayscale(100%) !important;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-up {
+  animation: fadeUp .5s ease both;
+}
+
+@keyframes twinkle {
+  50% { opacity: .3; }
+}
+
+.twinkle {
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+  }
+}
