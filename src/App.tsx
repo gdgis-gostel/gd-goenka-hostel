@@ -333,7 +333,73 @@ function Events() {
     </div>
   );
 }
+function EventCountdown() {
+  const targetDate = new Date("2026-12-31T16:00:00+05:30").getTime();
 
+  const [timeLeft, setTimeLeft] = useState(targetDate - Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(targetDate - Date.now());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  if (timeLeft <= 0) {
+    return (
+      <div className="text-center">
+        <p className="text-sm font-bold uppercase tracking-[0.3em] text-yellow-400">
+          The Event Has Started
+        </p>
+      </div>
+    );
+  }
+
+  const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+  const seconds = Math.floor((timeLeft / 1000) % 60);
+
+  const units = [
+    { label: "Days", value: days },
+    { label: "Hours", value: hours },
+    { label: "Minutes", value: minutes },
+    { label: "Seconds", value: seconds },
+  ];
+
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-16 text-center">
+      <span className="inline-block border border-yellow-400/50 px-4 py-2 text-xs font-bold uppercase tracking-[0.3em] text-yellow-400">
+        Coming Soon
+      </span>
+
+      <h2 className="mt-6 font-display text-4xl font-bold uppercase tracking-widest md:text-6xl">
+        Off the Clock
+      </h2>
+
+      <p className="mt-3 text-sm uppercase tracking-[0.25em] text-white/50">
+        31 December 2026 · 4:00 PM
+      </p>
+
+      <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {units.map((unit) => (
+          <div
+            key={unit.label}
+            className="border border-white/20 bg-white/5 px-4 py-7"
+          >
+            <p className="font-display text-4xl font-bold text-yellow-400 md:text-5xl">
+              {String(unit.value).padStart(2, "0")}
+            </p>
+            <p className="mt-3 text-xs uppercase tracking-widest text-white/50">
+              {unit.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 function App() {
   const [tab, setTab] = useState<Tab>("home");
 
