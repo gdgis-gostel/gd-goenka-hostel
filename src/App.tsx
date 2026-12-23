@@ -445,7 +445,12 @@ function App() {
 
 
       <main key={tab}>
-        {tab === "home" && <Home go={go} />}
+{tab === "home" && (
+  <>
+    <Home go={go} />
+    <EventCountdown />
+  </>
+)}
         {tab === "photos" && <Photos />}
         {tab === "videos" && <Videos />}
         {tab === "events" && <Events />}
